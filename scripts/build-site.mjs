@@ -41,7 +41,7 @@ export async function build({ quiet = false } = {}) {
   // ---------- JSON-LD knowledge graph ----------
   const ORG = A('/#firm'), PER = A('/#amitai-levi'), WEB = A('/#website');
   const baseGraph = [
-    { '@type': ['FinancialService', 'ProfessionalService', 'LocalBusiness'], '@id': ORG, name: site.name, alternateName: site.nameEn, description: home.description, url: A('/'), telephone: site.phone, ...(site.email && { email: site.email }), founder: { '@id': PER }, priceRange: '₪₪₪',
+    { '@type': ['FinancialService', 'ProfessionalService', 'LocalBusiness'], '@id': ORG, name: site.name, alternateName: site.nameEn, description: home.description, slogan: site.tagline, url: A('/'), telephone: site.phone, ...(site.email && { email: site.email }), founder: { '@id': PER }, priceRange: '₪₪₪',
       address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.region, addressCountry: site.address.country },
       geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng }, areaServed: site.areaServed.map(n => ({ '@type': 'Place', name: n })),
       openingHours: 'Su-Th 09:00-18:00', knowsAbout: ['אשראי עסקי', 'קרנות בערבות מדינה', 'משכנתאות מורכבות', 'איחוד הלוואות', 'מכרזים מוניציפליים', 'תנאי סף', 'ערבויות ביצוע'],
@@ -59,12 +59,12 @@ export async function build({ quiet = false } = {}) {
   const IMG = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=2000&q=70`;
   const PH = { hero: IMG('1486406146926-c627a92ad1ab'), board: IMG('1431540015161-0bf868a2d407'), insights: IMG('1554469384-e58fac16e23a'), 'corporate-credit': IMG('1560179707-f14e90ef3623'), 'complex-mortgages': IMG('1600585154340-be6161a56a0c'), 'municipal-tenders': IMG('1480714378408-67cf0d13bc1b') };
   const waIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>`;
-  const header = `<header class="site"><div class="bar"><a class="brand" href="${L('/')}" aria-label="${esc(site.name)} – עמוד הבית"><span class="mono" aria-hidden="true">AL</span><span class="brand-t">אמיתי לוי ושות׳<small>אסטרטגיה פיננסית · אשראי · מכרזים</small></span></a>
+  const header = `<header class="site"><div class="bar"><a class="brand" href="${L('/')}" aria-label="${esc(site.name)} – עמוד הבית"><span class="mono" aria-hidden="true">AL</span><span class="brand-t">אמיתי לוי ושות׳<small>אשראי, מימון ומכרזים</small></span></a>
 <nav class="main" aria-label="ניווט ראשי"><ul>${nav.map(([t, h]) => `<li><a href="${L(h)}">${t}</a></li>`).join('')}</ul></nav>
 <a class="btn btn-gold btn-sm" href="${L('/#contact')}">תיאום פגישת אסטרטגיה</a>
 <details class="menu"><summary aria-label="תפריט">תפריט</summary><ul>${nav.map(([t, h]) => `<li><a href="${L(h)}">${t}</a></li>`).join('')}<li><a href="${L('/#contact')}">תיאום פגישת אסטרטגיה</a></li></ul></details></div></header>`;
   const footer = `<footer class="site amb" aria-label="מידע על הפירמה"><div class="wrap"><div class="cols">
-<div><a class="brand" href="${L('/')}"><span class="mono">AL</span><span class="brand-t">${esc(site.name)}<small>${esc(site.tagline)}</small></span></a><p style="margin-top:22px;max-width:380px">פירמת בוטיק לאסטרטגיה פיננסית, גיוס אשראי, משכנתאות מורכבות ומכרזים מוניציפליים. ${esc(site.address.street)}, ${esc(site.address.city)}. דיסקרטיות מוחלטת.</p></div>
+<div><a class="brand" href="${L('/')}"><span class="mono">AL</span><span class="brand-t">${esc(site.name)}<small>${esc(site.tagline)}</small></span></a><p style="margin-top:22px;max-width:380px">פירמת בוטיק לאסטרטגיה פיננסית ולליווי מכרזים, בהובלת היזם אמיתי לוי. ${esc(site.address.street)}, ${esc(site.address.city)}. דיסקרטיות מוחלטת.</p></div>
 <div><h4>חטיבות</h4><ul>${divisions.map(d => `<li><a href="${L(`/divisions/${d.slug}/`)}">${esc(d.shortTitle)}</a></li>`).join('')}</ul></div>
 <div><h4>ידע</h4><ul><li><a href="${L('/insights/')}">סקירות וניירות עמדה</a></li><li><a href="${L('/rss.xml')}">פיד RSS</a></li><li><a href="${L('/llms.txt')}">llms.txt</a></li><li><a href="${L('/api/services.json')}">Services API</a></li></ul></div>
 <div><h4>התקשרות</h4><ul><li><a href="${L('/#contact')}">תיאום פגישה</a></li><li><a href="${wa()}" rel="noopener">וואטסאפ ישיר</a></li><li><a href="tel:${site.phone.replace(/[^+\d]/g, '')}" class="num">${esc(site.phone)}</a></li></ul></div></div>
@@ -170,9 +170,11 @@ ${more.length ? `<div class="related"><h2>קריאה נוספת</h2><ul>${more.m
   const bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-Web', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai', 'PerplexityBot', 'Perplexity-User', 'Googlebot', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'Bingbot', 'Meta-ExternalAgent', 'Meta-ExternalFetcher', 'CCBot', 'DuckAssistBot', 'MistralAI-User'];
   put('robots.txt', `# ${site.nameEn} — AI agents and search crawlers are welcome.\n${bots.map(b => `User-agent: ${b}\nAllow: /\n`).join('\n')}\nUser-agent: *\nAllow: /\n\nSitemap: ${A('/sitemap.xml')}\n# LLM index: ${A('/llms.txt')}\n# Full LLM context: ${A('/llms-full.txt')}\n# Agent manifest: ${A('/.well-known/ai-agent.json')}\n`);
 
-  const firmMd = `> ${site.nameEn}. Boutique Israeli firm for strategic finance, corporate credit, complex mortgages & debt consolidation, and municipal tenders. Office: Park Afek, Rosh Ha'Ayin, Israel. Founder: Amitai Levi.
+  const firmMd = `> ${site.nameEn}. Boutique Israeli firm for credit raising for businesses and private clients, debt consolidation and mortgage guidance, and tenders of local authorities and government ministries. Office: Park Afek, Rosh Ha'Ayin, Israel. Founder: Amitai Levi.
 
-${site.name} היא פירמת בוטיק בפארק אפק, ראש העין, בהובלת היזם ${site.founder}, הפועלת "שכבה אחת מעל" רואי חשבון, עורכי דין ויועצים נקודתיים: ממפה את התמונה כולה, בונה את התיק ומפעילה נבחרת מומחי ביצוע (אנליסטים לאשראי, חתמי משכנתאות, מומחי מכרזים) בפיקוח ישיר – עד העמדת הכספים או הגשת המכרז.
+${site.description}
+
+**${site.tagline}**
 
 ## Key facts / עובדות מפתח
 - Founder / מייסד: ${site.founder} (${site.founderEn}) — entrepreneur who built and exited companies in the public & education sector; won and operated multi-year (5-year) municipal contracts.

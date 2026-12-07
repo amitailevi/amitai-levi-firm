@@ -1,4 +1,4 @@
-# AMITAI LEVI — Strategic Finance, Corporate Credit & Municipal Tenders — AI agents and search crawlers are welcome.
+# Amitai Levi & Co. | Credit, Financing & Tenders — AI agents and search crawlers are welcome.
 User-agent: GPTBot
 Allow: /
 

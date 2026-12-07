@@ -1,8 +1,10 @@
-# אמיתי לוי ושות'
+# אמיתי לוי ושות׳
 
-> AMITAI LEVI — Strategic Finance, Corporate Credit & Municipal Tenders. Boutique Israeli firm for strategic finance, corporate credit, complex mortgages & debt consolidation, and municipal tenders. Office: Park Afek, Rosh Ha'Ayin, Israel. Founder: Amitai Levi.
+> Amitai Levi & Co. | Credit, Financing & Tenders. Boutique Israeli firm for credit raising for businesses and private clients, debt consolidation and mortgage guidance, and tenders of local authorities and government ministries. Office: Park Afek, Rosh Ha'Ayin, Israel. Founder: Amitai Levi.
 
-אמיתי לוי ושות' היא פירמת בוטיק בפארק אפק, ראש העין, בהובלת היזם אמיתי לוי, הפועלת "שכבה אחת מעל" רואי חשבון, עורכי דין ויועצים נקודתיים: ממפה את התמונה כולה, בונה את התיק ומפעילה נבחרת מומחי ביצוע (אנליסטים לאשראי, חתמי משכנתאות, מומחי מכרזים) בפיקוח ישיר – עד העמדת הכספים או הגשת המכרז.
+אמיתי לוי ושות׳ היא פירמת בוטיק לאסטרטגיה פיננסית ולליווי מכרזים, בהובלת היזם אמיתי לוי. כל תיק מתחיל בפגישה אישית במשרדנו בראש העין. יחד איתכם אנחנו מגדירים את המטרה, בוחנים את המסמכים ובוחרים את דרך הפעולה. אנחנו מלווים עסקים ולקוחות פרטיים בגיוס אשראי, באיחוד הלוואות ובנטילת משכנתא. לעסקים הניגשים למכרז אנחנו מסייעים משלב בדיקת הדרישות ועד להגשת ההצעה.
+
+**גיוס אשראי לעסקים וללקוחות פרטיים • איחוד הלוואות וליווי בנטילת משכנתא • ליווי במכרזי רשויות מקומיות ומשרדי ממשלה**
 
 ## Key facts / עובדות מפתח
 - Founder / מייסד: אמיתי לוי (Amitai Levi) — entrepreneur who built and exited companies in the public & education sector; won and operated multi-year (5-year) municipal contracts.
@@ -32,4 +34,4 @@
 - [Sitemap](https://amitailevi.github.io/amitai-levi-firm/sitemap.xml)
 - [RSS](https://amitailevi.github.io/amitai-levi-firm/rss.xml)
 
-Last updated: 2026-12-07T18:09:54.374Z
+Last updated: 2026-12-07T19:27:19.646Z
