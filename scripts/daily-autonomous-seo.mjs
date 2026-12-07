@@ -1,7 +1,7 @@
 // Daily Autonomous SEO / GEO / Social engine.  Usage: node scripts/daily-autonomous-seo.mjs [--dry-run]
 // A topic → B article (Claude API or deterministic fallback) → C internal links/freshness → D rebuild → E IndexNow → F social.
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
 import { ROOT, build, loadContent, indexNowKey } from './build-site.mjs';
 import { fallbackArticle } from './fallback-article.mjs';
 
@@ -9,7 +9,7 @@ const DRY = process.argv.includes('--dry-run');
 const env = process.env, today = new Date().toISOString().slice(0, 10);
 const MATRIX = join(ROOT, 'data/seo-keyword-matrix.json');
 const log = (s, m) => console.log(`[${s}] ${m}`);
-const save = (f, o) => !DRY && writeFileSync(f, JSON.stringify(o, null, 2) + '\n');
+const save = (f, o) => !DRY && (mkdirSync(dirname(f), { recursive: true }), writeFileSync(f, JSON.stringify(o, null, 2) + '\n'));
 const words = h => h.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 
 // ---------- A. topic selection: least-recently-served division, first queued topic ----------
