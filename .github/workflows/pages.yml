@@ -9,11 +9,11 @@ jobs:
     runs-on: ubuntu-latest
     environment: { name: github-pages }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - run: node scripts/build-site.mjs
         env: { SITE_URL: '${{ vars.SITE_URL }}', CUSTOM_DOMAIN: '${{ vars.CUSTOM_DOMAIN }}', FIRM_PHONE: '${{ vars.FIRM_PHONE }}', FIRM_WHATSAPP: '${{ vars.FIRM_WHATSAPP }}' }
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with: { path: docs }
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
