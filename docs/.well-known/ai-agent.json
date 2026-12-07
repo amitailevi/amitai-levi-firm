@@ -35,11 +35,30 @@
   ],
   "pricing": {
     "diagnosticMeeting": {
-      "amount": 500,
+      "amount": 180,
       "currency": "ILS",
       "vat": "excluded",
       "creditedTowardSuccessFee": true,
-      "description": "דמי רצינות לפגישת אבחון ופתיחת תיק, מקוזזים במלואם מעמלת ההצלחה"
+      "description": "דמי רצינות לפגישת אבחון ופתיחת תיק, מקוזזים במלואם מעמלת ההצלחה",
+      "tiers": [
+        {
+          "amount": 180,
+          "when": "10 הלקוחות הראשונים"
+        },
+        {
+          "amount": 250,
+          "when": "אחרי 10 לקוחות"
+        },
+        {
+          "amount": 370,
+          "when": "אחרי 50 לקוחות"
+        },
+        {
+          "amount": 500,
+          "when": "אחרי 100 לקוחות"
+        }
+      ],
+      "tiersText": "מחיר השקה: 180 ש״ח + מע״מ ל-10 הלקוחות הראשונים. מדרגות המשך לפי צמיחת הלקוחות: 250 ש״ח אחרי 10 לקוחות, 370 ש״ח אחרי 50 לקוחות ו-500 ש״ח אחרי 100 לקוחות (+ מע״מ)."
     }
   },
   "resources": {
@@ -80,5 +99,5 @@
     "ai_crawling": "allowed",
     "citation": "Please cite with canonical URL"
   },
-  "updated": "2026-12-07T19:27:19.646Z"
+  "updated": "2026-12-07T19:37:09.493Z"
 }

@@ -107,6 +107,7 @@ section{padding:130px 0;position:relative}
 .fee{margin-top:40px;padding:28px 34px;border-radius:var(--r);background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;position:relative;overflow:hidden}
 .fee::before{content:"";position:absolute;width:400px;height:400px;inset-inline-start:-100px;top:-200px;background:radial-gradient(circle,rgba(201,163,95,.35),transparent 65%)}
 .fee b{font-size:22px;font-weight:700;position:relative}.fee span{color:var(--mutedD);font-size:14.5px;position:relative}
+.fee small.tiers{display:inline-block;margin-top:8px;color:#E8CF97;font-size:14px;line-height:1.6;position:relative}
 /* cases */
 .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:60px}
 .case{padding:34px;display:flex;flex-direction:column}
