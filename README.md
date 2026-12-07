@@ -23,6 +23,8 @@
 3. Secrets: ANTHROPIC_API_KEY, FACEBOOK_PAGE_ACCESS_TOKEN + FACEBOOK_PAGE_ID (או SOCIAL_WEBHOOK_URL).
 4. דומיין: Variables SITE_URL + CUSTOM_DOMAIN, ואז Search Console + Bing Webmaster.
 
+- 7.12: עיצוב 2026 (Heebo/Rubik/Plus Jakarta, זכוכית, Bento, תמונות Unsplash, אנימציות; assets/site.js). קבצי הבוטים לא השתנו.
+
 ## הערות
 - Google ביטלה את ה-sitemap ping ב-2023 — גוגל מגלה דרך robots.txt + Search Console. IndexNow מכסה את Bing/Copilot/ChatGPT Search/Yandex.
 - מחולל ה-fallback תבניתי; איכות אמיתית ומניעת תוכן כפול דורשות ANTHROPIC_API_KEY.
