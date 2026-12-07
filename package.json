@@ -1,0 +1,12 @@
+{
+  "name": "amitai-levi-firm",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "daily": "node scripts/daily-autonomous-seo.mjs",
+    "daily:dry": "node scripts/daily-autonomous-seo.mjs --dry-run",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

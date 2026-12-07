@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "name": "AMITAI LEVI — Strategic Finance, Corporate Credit & Municipal Tenders",
+  "name_he": "אמיתי לוי ושות'",
+  "description": "פירמת בוטיק בפארק אפק, ראש העין, לגיוס אשראי עסקי, משכנתאות מורכבות ואיחוד הלוואות, ומכרזים מוניציפליים. ליווי אישי של אמיתי לוי ונבחרת מומחים עד העמדת הכספים.",
+  "url": "https://amitailevi.github.io/amitai-levi-firm/",
+  "contact": {
+    "phone": "+972-50-000-0000",
+    "whatsapp": "https://wa.me/972500000000",
+    "booking_url": "https://amitailevi.github.io/amitai-levi-firm/#contact"
+  },
+  "location": {
+    "address": "Park Afek, Rosh Ha'Ayin, Israel",
+    "geo": {
+      "lat": 32.0956,
+      "lng": 34.9361
+    }
+  },
+  "capabilities": [
+    {
+      "id": "corporate-credit",
+      "name": "גיוס אשראי עסקי ומימון תאגידי",
+      "url": "https://amitailevi.github.io/amitai-levi-firm/divisions/corporate-credit/"
+    },
+    {
+      "id": "complex-mortgages",
+      "name": "משכנתאות מורכבות, איחוד הלוואות ומינוף נדל״ן",
+      "url": "https://amitailevi.github.io/amitai-levi-firm/divisions/complex-mortgages/"
+    },
+    {
+      "id": "municipal-tenders",
+      "name": "מכרזים מוניציפליים וקשרי רשויות",
+      "url": "https://amitailevi.github.io/amitai-levi-firm/divisions/municipal-tenders/"
+    }
+  ],
+  "pricing": {
+    "diagnosticMeeting": {
+      "amount": 500,
+      "currency": "ILS",
+      "vat": "excluded",
+      "creditedTowardSuccessFee": true,
+      "description": "דמי רצינות לפגישת אבחון ופתיחת תיק, מקוזזים במלואם מעמלת ההצלחה"
+    }
+  },
+  "resources": {
+    "llms_txt": "https://amitailevi.github.io/amitai-levi-firm/llms.txt",
+    "llms_full_txt": "https://amitailevi.github.io/amitai-levi-firm/llms-full.txt",
+    "services_api": "https://amitailevi.github.io/amitai-levi-firm/api/services.json",
+    "sitemap": "https://amitailevi.github.io/amitai-levi-firm/sitemap.xml",
+    "rss": "https://amitailevi.github.io/amitai-levi-firm/rss.xml"
+  },
+  "api": {
+    "openapi": "3.1.0",
+    "info": {
+      "title": "Amitai Levi Firm – Services",
+      "version": "1.0"
+    },
+    "servers": [
+      {
+        "url": "https://amitailevi.github.io/amitai-levi-firm"
+      }
+    ],
+    "paths": {
+      "/api/services.json": {
+        "get": {
+          "summary": "Firm services, pricing, eligibility, FAQ and booking instructions",
+          "responses": {
+            "200": {
+              "description": "JSON",
+              "content": {
+                "application/json": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "policies": {
+    "ai_crawling": "allowed",
+    "citation": "Please cite with canonical URL"
+  },
+  "updated": "2026-12-07T16:02:01.455Z"
+}

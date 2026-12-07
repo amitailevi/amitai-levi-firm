@@ -1,0 +1,28 @@
+# HANDOFF — amitai-levi-firm
+
+## מה זה
+אתר סטטי רב-עמודי (עברית RTL) לפירמת "אמיתי לוי ושות'" + מנוע SEO/GEO/סושיאל יומי אוטונומי ב-GitHub Actions.
+פרויקט נפרד לחלוטין — לא נוגע ב-amitailevi.com או בפרויקט ה-Firebase/WhatsApp שלו.
+
+## מבנה
+- `content/site.mjs` — פרטי הפירמה, טקסטי עמוד הבית, FAQ, תיקים נבחרים. טלפון/וואטסאפ/URL נשלטים מ-env (FIRM_PHONE, FIRM_WHATSAPP, SITE_URL).
+- `content/divisions/*.json` — 3 עמודי חטיבות. `content/insights/*.json` — מאמרים.
+- `data/seo-keyword-matrix.json` — 120 נושאים (queued/published). `data/social-queue/` — פוסט יומי + היסטוריה. `data/indexnow-key.txt`.
+- `scripts/build-site.mjs` → `docs/` (HTML, sitemap, rss, llms.txt, llms-full.txt, robots, .well-known/ai-agent.json, api/services.json).
+- `scripts/daily-autonomous-seo.mjs` — שלבים A–F. `scripts/fallback-article.mjs` — מחולל מאמרים ללא API.
+- `scripts/serve.mjs` — תצוגה מקומית: `npm run serve` → http://localhost:4321/amitai-levi-firm/
+- `.github/workflows/daily-autonomous-seo.yml` (04:00 UTC יומי) + `pages.yml` (פריסה בכל push).
+
+## מצב (7.12.2026)
+- נבנה ונבדק מקומית: 402 קישורים פנימיים תקינים, JSON-LD תקין, XML תקין, 2 מחזורים יומיים מלאים נבדקו על עותק (רשת מדומה).
+- טרם נדחף לגיטהאב (ריפו ציבורי = דורש אישור של אמיתי).
+
+## צעדים הבאים
+1. מספר טלפון/וואטסאפ אמיתי (כרגע placeholder 972500000000) → Variables: FIRM_PHONE, FIRM_WHATSAPP.
+2. `gh repo create amitai-levi-firm --public --source=. --push` ואז Settings → Pages → Source: GitHub Actions.
+3. Secrets: ANTHROPIC_API_KEY, FACEBOOK_PAGE_ACCESS_TOKEN + FACEBOOK_PAGE_ID (או SOCIAL_WEBHOOK_URL).
+4. דומיין: Variables SITE_URL + CUSTOM_DOMAIN, ואז Search Console + Bing Webmaster.
+
+## הערות
+- Google ביטלה את ה-sitemap ping ב-2023 — גוגל מגלה דרך robots.txt + Search Console. IndexNow מכסה את Bing/Copilot/ChatGPT Search/Yandex.
+- מחולל ה-fallback תבניתי; איכות אמיתית ומניעת תוכן כפול דורשות ANTHROPIC_API_KEY.
