@@ -28,3 +28,9 @@
 ## הערות
 - Google ביטלה את ה-sitemap ping ב-2023 — גוגל מגלה דרך robots.txt + Search Console. IndexNow מכסה את Bing/Copilot/ChatGPT Search/Yandex.
 - מחולל ה-fallback תבניתי; איכות אמיתית ומניעת תוכן כפול דורשות ANTHROPIC_API_KEY.
+
+## 7.12.2026 — נוסח מותג נעול (מאושר מילה במילה)
+- שם/כותרת: `אמיתי לוי ושות׳ | אשראי, מימון ומכרזים` (site.fullName → home.title).
+- תיאור פירמה: site.description → meta description, JSON-LD, llms.txt/llms-full.txt, ai-agent.json, פסקאות הירו.
+- שורת מיצוב: site.tagline → אייברו בהירו, JSON-LD `slogan`, llms.txt.
+- **לא לשנות את שלושת הנוסחים בלי אישור מפורש.** אותו נוסח הועתק לריפו הסקיצות (content/site.mjs).
