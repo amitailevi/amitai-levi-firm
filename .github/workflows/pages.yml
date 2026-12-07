@@ -14,6 +14,6 @@ jobs:
         with: { node-version: 22 }
       - run: node scripts/build-site.mjs
         env: { SITE_URL: '${{ vars.SITE_URL }}', CUSTOM_DOMAIN: '${{ vars.CUSTOM_DOMAIN }}', FIRM_PHONE: '${{ vars.FIRM_PHONE }}', FIRM_WHATSAPP: '${{ vars.FIRM_WHATSAPP }}' }
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with: { path: docs }
       - uses: actions/deploy-pages@v4
