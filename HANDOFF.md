@@ -18,7 +18,7 @@
 - באוויר: https://amitailevi.github.io/amitai-levi-firm/ (Pages דרך Actions). המנוע היומי רץ בהצלחה בגיטהאב 7.12 (IndexNow 200, מאמר ראשון פורסם).
 
 ## צעדים הבאים
-1. מספר טלפון/וואטסאפ אמיתי (כרגע placeholder 972500000000) → Variables: FIRM_PHONE, FIRM_WHATSAPP.
+1. טלפון 052-389-8467 / וואטסאפ 972523898467 — מוגדר (ברירת מחדל ב-site.mjs + Variables בגיטהאב).
 2. `gh repo create amitai-levi-firm --public --source=. --push` ואז Settings → Pages → Source: GitHub Actions.
 3. Secrets: ANTHROPIC_API_KEY, FACEBOOK_PAGE_ACCESS_TOKEN + FACEBOOK_PAGE_ID (או SOCIAL_WEBHOOK_URL).
 4. דומיין: Variables SITE_URL + CUSTOM_DOMAIN, ואז Search Console + Bing Webmaster.

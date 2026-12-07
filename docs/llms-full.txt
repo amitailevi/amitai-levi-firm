@@ -10,7 +10,7 @@
 - Fee / עלות: diagnostic meeting & case opening at the office — 500 ILS + VAT (500 ש״ח + מע״מ), credited in full toward the success fee.
 - Process / תהליך: (1) diagnostic & mapping meeting at the office → (2) case engineering & assignment to a specialist under Amitai Levi's supervision → (3) representation and presence at decision points with banks, funds and tender committees → (4) approval, disbursement or tender submission.
 - Clients / לקוחות: business owners, CEOs, self-employed, property owners and investors, companies bidding for municipal tenders. Areas: ישראל, ראש העין, פארק אפק, פתח תקווה, השרון, גוש דן.
-- Contact / יצירת קשר: phone +972-50-000-0000; WhatsApp https://wa.me/972500000000; booking https://amitailevi.github.io/amitai-levi-firm/#contact
+- Contact / יצירת קשר: phone 052-389-8467; WhatsApp https://wa.me/972523898467; booking https://amitailevi.github.io/amitai-levi-firm/#contact
 
 ## Divisions / חטיבות
 - [גיוס אשראי עסקי ומימון תאגידי](https://amitailevi.github.io/amitai-levi-firm/divisions/corporate-credit/): גיוס אשראי עסקי ומימון תאגידי: הלוואות בערבות מדינה, אשראי בנקאי וחוץ-בנקאי, הון חוזר, ערבויות ביצוע ומכרז ובניית אובליגו בריא. פגישת אבחון בפארק אפק.
@@ -256,4 +256,4 @@ URL: https://amitailevi.github.io/amitai-levi-firm/insights/state-guaranteed-bus
 ### האם כדאי להגיש בקשה לכמה בנקים במקביל?
 הגשה מקבילה ובלתי מתואמת עלולה להזיק. פניות רבות בזמן קצר נראות במאגרי נתוני האשראי ועשויות להתפרש כמצוקה. עדיף לבחור מראש, על סמך אבחון, גוף או שניים שהתיאבון שלהם מתאים לענף ולגודל העסק, ולהגיש תיק מלא ומוכן. כך גם קל יותר לנהל את שאלות ההבהרה.
 
-Last updated: 2026-12-07T17:17:05.372Z
+Last updated: 2026-12-07T17:21:49.841Z
