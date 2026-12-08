@@ -34,4 +34,4 @@
 - [Sitemap](https://amitailevi.github.io/amitai-levi-firm/sitemap.xml)
 - [RSS](https://amitailevi.github.io/amitai-levi-firm/rss.xml)
 
-Last updated: 2026-12-07T19:37:09.493Z
+Last updated: 2026-12-08T09:19:32.067Z

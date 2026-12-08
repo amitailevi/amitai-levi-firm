@@ -34,3 +34,9 @@
 - תיאור פירמה: site.description → meta description, JSON-LD, llms.txt/llms-full.txt, ai-agent.json, פסקאות הירו.
 - שורת מיצוב: site.tagline → אייברו בהירו, JSON-LD `slogan`, llms.txt.
 - **לא לשנות את שלושת הנוסחים בלי אישור מפורש.** אותו נוסח הועתק לריפו הסקיצות (content/site.mjs).
+
+## עיצוב Hybrid Fintech Path באתר הראשי (8.12.2026)
+- אמיתי בחר בסקיצה 5 (`amitai-levi-firm-sketches/hybrid-fintech-path`). הועברה לאתר הראשי **בלי תמונות פנים של Brain Embassy** (ממתין לאישור בכתב מהם); יש פורטרט + צילום אוויר של פארק אפק (CC BY-SA, קרדיט בפוטר).
+- דף הבית נבנה מחדש ב-`scripts/build-site.mjs` (בלוק homepage); עיצוב ב-`assets/hybrid.css` (נטען אחרי site.css); לוגיקה (סימולטור, צ׳יפים, 4 שלבים) בסוף `assets/site.js`.
+- ללא שינוי: head/מטא/canonical/JSON-LD, כתובות, llms.txt, sitemap, מנוע ה-SEO היומי. כותרת אתר דביקה + כפתור וואטסאפ ירוק בכל הדפים.
+- להוספת תמונות המשרד אחרי אישור: להעתיק מ-`amitai-levi-firm-sketches/assets/img/be-park-afek/` (שטוח ל-`assets/`) ולהוסיף גלריה במקטע #firm.

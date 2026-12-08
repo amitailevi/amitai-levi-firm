@@ -61,28 +61,28 @@ export async function build({ quiet = false } = {}) {
   const waIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>`;
   const header = `<header class="site"><div class="bar"><a class="brand" href="${L('/')}" aria-label="${esc(site.name)} – עמוד הבית"><span class="mono" aria-hidden="true">AL</span><span class="brand-t">אמיתי לוי ושות׳<small>אשראי, מימון ומכרזים</small></span></a>
 <nav class="main" aria-label="ניווט ראשי"><ul>${nav.map(([t, h]) => `<li><a href="${L(h)}">${t}</a></li>`).join('')}</ul></nav>
-<a class="btn btn-gold btn-sm" href="${L('/#contact')}">תיאום פגישת אסטרטגיה</a>
-<details class="menu"><summary aria-label="תפריט">תפריט</summary><ul>${nav.map(([t, h]) => `<li><a href="${L(h)}">${t}</a></li>`).join('')}<li><a href="${L('/#contact')}">תיאום פגישת אסטרטגיה</a></li></ul></details></div></header>`;
+<div class="hd-act"><a class="hd-tel num" href="tel:${site.phone.replace(/[^+\d]/g, '')}">${esc(site.phone)}</a><a class="hb hb-wa hb-sm" href="${wa('שלום אמיתי, אשמח לתאם פגישת אבחון במשרד בראש העין')}" rel="noopener">${waIcon} וואטסאפ</a></div>
+<details class="menu"><summary aria-label="תפריט">תפריט</summary><ul>${nav.map(([t, h]) => `<li><a href="${L(h)}">${t}</a></li>`).join('')}<li><a href="${L('/#contact')}">תיאום פגישת אבחון</a></li></ul></details></div></header>`;
   const footer = `<footer class="site amb" aria-label="מידע על הפירמה"><div class="wrap"><div class="cols">
 <div><a class="brand" href="${L('/')}"><span class="mono">AL</span><span class="brand-t">${esc(site.name)}<small>${esc(site.tagline)}</small></span></a><p style="margin-top:22px;max-width:380px">פירמת בוטיק לאסטרטגיה פיננסית ולליווי מכרזים, בהובלת היזם אמיתי לוי. ${esc(site.address.street)}, ${esc(site.address.city)}. דיסקרטיות מוחלטת.</p></div>
 <div><h4>חטיבות</h4><ul>${divisions.map(d => `<li><a href="${L(`/divisions/${d.slug}/`)}">${esc(d.shortTitle)}</a></li>`).join('')}</ul></div>
 <div><h4>ידע</h4><ul><li><a href="${L('/insights/')}">סקירות וניירות עמדה</a></li><li><a href="${L('/rss.xml')}">פיד RSS</a></li><li><a href="${L('/llms.txt')}">llms.txt</a></li><li><a href="${L('/api/services.json')}">Services API</a></li></ul></div>
 <div><h4>התקשרות</h4><ul><li><a href="${L('/#contact')}">תיאום פגישה</a></li><li><a href="${wa()}" rel="noopener">וואטסאפ ישיר</a></li><li><a href="tel:${site.phone.replace(/[^+\d]/g, '')}" class="num">${esc(site.phone)}</a></li></ul></div></div>
-<div class="legal"><span>© ${new Date().getFullYear()} ${esc(site.name)}. כל הזכויות שמורות.</span><span>התוכן באתר הוא מידע כללי ואינו מהווה ייעוץ משפטי, ייעוץ השקעות או הצעה לאשראי. אישור אשראי, משכנתא או זכייה במכרז נתונים לשיקול דעת הגורם המממן או הרשות.</span></div></div></footer>
-<a class="wa" href="${wa()}" rel="noopener" aria-label="פנייה בוואטסאפ"><i>${waIcon}</i><span>וואטסאפ VIP</span></a>`;
+<div class="legal"><span>© ${new Date().getFullYear()} ${esc(site.name)}. כל הזכויות שמורות.</span><span>צילום אוויר של פארק אפק: <a href="https://commons.wikimedia.org/wiki/File:%D7%90%D7%96%D7%95%D7%A8_%D7%AA%D7%A2%D7%A9%D7%99%D7%94_%D7%A4%D7%90%D7%A8%D7%A7_%D7%90%D7%A4%D7%A7.JPG" rel="noopener">Dvirraz</a>, CC BY-SA 3.0</span><span>התוכן באתר הוא מידע כללי ואינו מהווה ייעוץ משפטי, ייעוץ השקעות או הצעה לאשראי. אישור אשראי, משכנתא או זכייה במכרז נתונים לשיקול דעת הגורם המממן או הרשות.</span></div></div></footer>
+<a class="fab" href="${wa()}" rel="noopener" aria-label="פנייה בוואטסאפ ${esc(site.phone)}">${waIcon}</a>`;
   const page = ({ path, title, description, graph = [], body, type = 'website', extraHead = '', image = PH.hero }) => {
     const url = A(path);
     const ld = { '@context': 'https://schema.org', '@graph': [...baseGraph, { '@type': 'WebPage', '@id': url + '#webpage', url, name: title, description, inLanguage: 'he-IL', isPartOf: { '@id': WEB }, about: { '@id': ORG }, dateModified: now, primaryImageOfPage: image }, ...graph] };
     return `<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>document.documentElement.classList.add('js')</script>
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}">
-<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><meta name="theme-color" content="#05080F"><meta name="color-scheme" content="dark light">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><meta name="theme-color" content="#070D1A"><meta name="color-scheme" content="dark light">
 <meta property="og:type" content="${type}"><meta property="og:locale" content="he_IL"><meta property="og:site_name" content="${esc(site.name)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${image}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${image}">
 <link rel="icon" href="${L('/favicon.svg')}" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="${esc(site.name)} – סקירות" href="${L('/rss.xml')}"><link rel="alternate" type="text/markdown" title="llms.txt" href="${L('/llms.txt')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="${L('/assets/site.css')}">${extraHead}
+<link rel="stylesheet" href="${L('/assets/site.css')}"><link rel="stylesheet" href="${L('/assets/hybrid.css')}">${extraHead}
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script></head>
 <body><a class="skip" href="#main">דילוג לתוכן</a>${header}<main id="main">${body}</main>${footer}<script src="${L('/assets/site.js')}" defer></script></body></html>`;
   };
@@ -93,37 +93,62 @@ export async function build({ quiet = false } = {}) {
   const pageHero = ({ img, crumbs: cr, eyebrow, h1, after = '' }) => `<section class="ph-hero amb dark"><div class="photo" style="background-image:url('${img}')"></div><div class="grid-bg"></div><div class="wrap"><nav class="crumbs" aria-label="פירורי לחם">${cr}</nav>${kick(eyebrow)}<h1>${h1}</h1>${after}</div></section>`;
   const countUp = s => String(s).replace(/^(\d+)/, '<span data-count="$1">$1</span>');
 
-  // ---------- homepage ----------
-  const topics = divisions.map(d => `<option>${esc(d.shortTitle)}</option>`).join('');
-  const stats = [[5, ' שנים', 'חוזים מוניציפליים רב-שנתיים שנוהלו והופעלו בפועל'], [48, '%', 'הפחתה בהחזר החודשי בתיק איחוד הלוואות כנגד נכס'], [12, ' ימים', 'מפתיחת תיק ועד העמדת ערבות ביצוע למכרז'], [3, '', 'חטיבות מומחיות תחת קורת גג אחת ופיקוח אחד']];
+  // ---------- homepage (Hybrid Fintech Path design: sim → WhatsApp, goal chips, 4-step path, personal/local presence) ----------
+  const D3 = Object.fromEntries(divisions.map(d => [d.slug, d]));
+  const SIM = {
+    credit: { t: 'גיוס אשראי לעסק', s: 'בערבות מדינה, בנקאי או חוץ-בנקאי', div: D3['corporate-credit']?.shortTitle, who: ['חברה / עסק פעיל', 'עצמאי / עוסק מורשה', 'עסק בהקמה או בצמיחה'], next: ['מיפוי מבנה ההון והאובליגו הקיים', 'בניית תיק אשראי והתאמת גורם המימון', 'ליווי בישיבות עד העמדת הכספים'] },
+    mortgage: { t: 'איחוד הלוואות ומשכנתא', s: 'הפחתת החזר חודשי, מחזור ונטילת משכנתא', div: D3['complex-mortgages']?.shortTitle, who: ['לקוח פרטי', 'בעל עסק / עצמאי', 'משקיע נדל״ן'], next: ['ריכוז כל ההלוואות וההתחייבויות', 'בניית חיתום מראש מול הבנקים', 'ליווי עד חתימה ושחרור הכספים'] },
+    tender: { t: 'ליווי במכרז', s: 'רשויות מקומיות ומשרדי ממשלה', div: D3['municipal-tenders']?.shortTitle, who: ['רשות מקומית / מועצה', 'משרד ממשלה', 'חברה עירונית או ממשלתית'], next: ['בדיקת דרישות ותנאי הסף', 'תמחור, ערבויות ובניית ההצעה', 'ליווי עד הגשת ההצעה'] },
+  };
+  const KEY = { 'corporate-credit': 'credit', 'complex-mortgages': 'mortgage', 'municipal-tenders': 'tender' };
+  const TAGS = { credit: ['עסקים', 'ערבות מדינה', 'הון חוזר'], mortgage: ['פרטיים', 'עצמאים', 'נדל״ן'], tender: ['רשויות', 'משרדי ממשלה', 'ערבויות'] };
+  const chips = [['הכל', '*'], ['הלוואה בערבות מדינה', 'credit'], ['הון חוזר וצמיחה', 'credit'], ['ערבות ביצוע', 'credit tender'], ['איחוד הלוואות', 'mortgage'], ['נטילת משכנתא', 'mortgage'], ['מחזור משכנתא', 'mortgage'], ['מכרז רשות מקומית', 'tender'], ['מכרז משרד ממשלה', 'tender']];
+  const ARR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></svg>';
+  const WAI = waIcon.replace('<path ', '<path fill="currentColor" ');
+  const meet = wa('שלום אמיתי, אשמח לתאם פגישת אבחון במשרד בראש העין');
+  const simData = JSON.stringify({ sim: SIM, when: ['דחוף, השבוע', 'בחודש הקרוב', 'בודק/ת אפשרויות'], wa: site.whatsapp, fee: site.fee.text }).replace(/</g, '\\u003c');
   put('index.html', page({ path: '/', title: home.title, description: home.description, graph: [faqLD(home.faq, '/')], body: `
-<section class="hero amb dark" aria-label="פתיח"><div class="photo" style="background-image:url('${PH.hero}')"></div><div class="grid-bg"></div><div class="wrap">
-<div class="rv">${kick(home.eyebrow)}</div><h1 class="rv" style="--i:1">${esc(home.headline).replace('אנחנו בונים את המסלול לאישור.', '<span class="gold-t">אנחנו בונים את המסלול לאישור.</span>')}</h1>
-<div class="sub rv" style="--i:2">${home.sub.slice(0, 3).map(p => `<p>${esc(p)} </p>`).join('')}</div>
-<div class="ctas rv" style="--i:3"><a class="btn btn-gold" href="${L('/#contact')}">לתיאום פגישת אבחון אישית במשרד <span class="arrow"></span></a><a class="btn btn-glass" href="${L('/#divisions')}">סקירת חטיבות המשרד</a></div>
-<div class="trust rv" style="--i:4"><span>פארק אפק, ראש העין</span><span>דיסקרטיות מוחלטת</span><span>ליווי עד העמדת הכספים</span></div></div></section>
-<section class="dark" style="padding:0 0 110px" aria-label="ניסיון ומוניטין"><div class="wrap">
-<div class="stats">${stats.map(([n, s, t], i) => `<div class="stat rv" style="--i:${i}"><div class="n"><span data-count="${n}">${n}</span><i>${s}</i></div><p>${t}</p></div>`).join('')}</div>
-<div class="bento">${home.pillars.map(([h, p], i) => `<div class="card pill rv b-${'abcd'[i]}" style="--i:${i}"><span class="ico num">0${i + 1}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div>
-<p class="lede rv" style="margin-top:36px">${home.sub.slice(3).map(esc).join(' ')}</p></div></section>
-<section class="light" id="firm" aria-labelledby="firm-h"><div class="wrap letter"><div class="portrait rv" style="background-image:url('${PH.board}')"><blockquote>״הלקוח לא צריך עוד יועץ. הוא צריך מי שמחזיק את ההגה עד שהכסף בחשבון.״</blockquote></div>
-<div>${kick('THE FIRM')}<h2 class="sec-h rv" id="firm-h">דבר ראש הפירמה – <span style="color:#8A6A2E">שכבה אחת מעל</span></h2><div class="prose">${home.letter.map((p, i) => `<p class="rv" style="--i:${i}">${esc(p)}</p>`).join('')}</div><div class="sig rv"><span class="mono">AL</span><div><b>אמיתי לוי</b><br><span>מייסד וראש הפירמה</span></div></div></div></div></section>
-<section class="dark amb" id="divisions" aria-labelledby="div-h"><div class="wrap">${kick('PRACTICE DIVISIONS')}<h2 class="sec-h rv" id="div-h">שלוש חטיבות מומחיות. <span class="gold-t">מוקד סמכות אחד.</span></h2><p class="lede rv">כל חטיבה מאוישת במומחי ביצוע ייעודיים ופועלת תחת ניהולו הישיר של אמיתי לוי, כך שתיק שנוגע במימון, בנדל״ן ובמכרז בעת ובעונה אחת – מנוהל כמהלך אחד.</p>
-<div class="divs">${divisions.map((d, i) => `<a class="card dv rv" style="--i:${i}" href="${L(`/divisions/${d.slug}/`)}"><div class="bgi" style="background-image:url('${PH[d.slug]}')"></div><span class="tag">DIVISION ${d.num}</span><h3>${esc(d.title)}</h3><p>${esc(d.cardText)}</p><span class="more">לעמוד החטיבה המלא <span class="arrow"></span></span></a>`).join('')}</div></div></section>
-<section class="stone" id="method" aria-labelledby="m-h"><div class="wrap">${kick('METHODOLOGY')}<h2 class="sec-h rv" id="m-h">מתודולוגיית הליווי השקופה שלנו</h2><p class="lede rv">ארבעה שלבים, אחריות אחת. הלקוח יודע בכל רגע היכן עומד התיק, מי מטפל בו ומה הצעד הבא.</p>
-<div class="tl" role="list"><span class="prog" aria-hidden="true"></span>${home.method.map(([h, p], i) => `<div class="st" role="listitem"><span class="dot num">0${i + 1}</span><div class="box"><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join('')}</div>
-<div class="fee rv"><div><b>פגישת אבחון ופתיחת תיק: ${esc(site.fee.text)}</b><br><span>${esc(site.fee.note)}.</span><br><small class="tiers">${esc(site.fee.tiersText)}</small></div><a class="btn btn-gold" href="${L('/#contact')}">תיאום פגישה במשרד <span class="arrow"></span></a></div></div></section>
-<section class="dark2 amb" id="cases" aria-labelledby="c-h"><div class="wrap">${kick('SELECTED MANDATES')}<h2 class="sec-h rv" id="c-h">מהלכים ותיקים נבחרים מהשטח</h2><p class="lede rv">פרטי הלקוחות הושמטו ושונו לשמירה על דיסקרטיות. המספרים משקפים את תוצאות המהלך.</p>
-<div class="cases">${home.cases.map((c, i) => `<article class="card case rv" style="--i:${i}"><div class="m gold-t">${countUp(esc(c.metric))}</div><div class="ml">${esc(c.metricLabel)}</div><span class="tag">${esc(c.tag)}</span><h3>${esc(c.title)}</h3><dl><div><dt>האתגר</dt><dd>${esc(c.challenge)}</dd></div><div><dt>המהלך האסטרטגי</dt><dd>${esc(c.move)}</dd></div><div><dt>התוצאה</dt><dd>${esc(c.result)}</dd></div></dl></article>`).join('')}</div></div></section>
-<section class="light" id="insights" aria-labelledby="i-h"><div class="wrap">${kick('INSIGHTS & POSITION PAPERS')}<h2 class="sec-h rv" id="i-h">סקירות וניירות עמדה</h2><p class="lede rv">ניתוחים מעמיקים בנושאי אשראי, נדל״ן ומכרזים, בסגנון עדכון לקוחות של פירמה מובילה. מתעדכן מדי יום.</p>${insCards(articles.slice(0, 6))}<p style="margin-top:44px"><a class="btn btn-ink" href="${L('/insights/')}">לכל הסקירות <span class="arrow"></span></a></p></div></section>
-<section class="stone" id="faq" aria-labelledby="f-h"><div class="wrap">${kick('FAQ')}<h2 class="sec-h rv" id="f-h">שאלות נפוצות</h2>${faqHTML(home.faq)}</div></section>
-<section class="dark amb" id="contact" aria-labelledby="ct-h"><div class="grid-bg"></div><div class="wrap contact"><div>${kick('CONSULTATION')}<h2 class="sec-h rv" id="ct-h">תיאום פגישת אסטרטגיה <span class="gold-t">במשרד</span></h2><p class="lede rv">פגישות מתקיימות בתיאום מראש בלבד, במשרד הפירמה בפארק אפק, ראש העין. כל פנייה נבחנת אישית ובדיסקרטיות מלאה.</p>
-<dl class="info rv"><div><dt>OFFICE</dt><dd>${esc(site.address.street)}, ${esc(site.address.city)}</dd></div><div><dt>DIAGNOSTIC</dt><dd>${esc(site.fee.text)}</dd></div><div><dt>DIRECT LINE</dt><dd><a class="num" href="tel:${site.phone.replace(/[^+\d]/g, '')}">${esc(site.phone)}</a></dd></div><div><dt>HOURS</dt><dd>${esc(site.hours)}</dd></div></dl>
-<p class="rv" style="margin-top:28px"><a class="btn btn-glass" href="${wa()}" rel="noopener">קו וואטסאפ VIP ישיר <span class="arrow"></span></a></p></div>
-<form class="lead rv" style="--i:1" action="https://wa.me/${site.whatsapp}" method="get" aria-label="טופס פנייה דיסקרטי" onsubmit="var f=this;f.text.value='פנייה מהאתר\\nשם: '+f.n.value+'\\nטלפון: '+f.p.value+'\\nתחום: '+f.t.value+'\\n'+f.m.value;f.n.disabled=f.p.disabled=f.t.disabled=f.m.disabled=true">
-<h3>פנייה דיסקרטית</h3><label>שם מלא<input name="n" required autocomplete="name"></label><label>טלפון<input name="p" type="tel" required autocomplete="tel" inputmode="tel"></label>
-<label>תחום הפנייה<select name="t">${topics}<option>אחר</option></select></label><label>בקצרה – מה האתגר?<textarea name="m" rows="3"></textarea></label><input type="hidden" name="text" value="שלום, אבקש לתאם פגישת אבחון.">
-<button class="btn btn-gold" type="submit">שליחה בוואטסאפ <span class="arrow"></span></button><p class="fine">הלחיצה פותחת הודעת וואטסאפ מוכנה עם הפרטים, ישירות לקו של הפירמה. הפרטים אינם נשמרים באתר.</p></form></div></section>` }));
+<section class="hy-hero" aria-label="פתיח"><div class="wrap hg"><div>
+<span class="hy-eb">${esc(site.tagline)}</span>
+<h1>${esc(site.name)}<small>אשראי, מימון ומכרזים</small></h1>
+<p class="hy-ld">${esc(site.description)}</p>
+<div class="hy-cta"><a class="hb hb-bl" href="#sim">לבדיקה ב-3 קליקים ${ARR}</a><a class="hb hb-wa" href="${meet}" rel="noopener">${WAI} <span class="num">${esc(site.phone)}</span></a></div>
+<div class="fc"><img src="${L('/assets/amitai-levi.jpg')}" alt="אמיתי לוי" width="58" height="58"><div><b>אמיתי לוי • מייסד וראש הפירמה</b><span>${esc(site.address.street)}, ${esc(site.address.city)}</span></div></div></div>
+<div class="sim" id="sim" aria-labelledby="simT"><div class="sh"><div><span class="hy-eb">בדיקה מהירה</span><h2 id="simT">3 קליקים להודעת וואטסאפ מוכנה</h2></div><div><div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div><small id="sst" aria-live="polite">שלב 1 מתוך 3</small></div></div>
+<div class="pn on"><h3 tabindex="-1">מה המטרה שלכם?</h3><div class="op">${Object.entries(SIM).map(([k, v]) => `<button type="button" data-need="${k}"><span><b>${esc(v.t)}</b><small>${esc(v.s)}</small></span>${ARR}</button>`).join('')}</div></div>
+<div class="pn"><h3 tabindex="-1" id="q2">למי הליווי?</h3><div class="op" id="o2"></div><div class="sm"><button type="button" data-back>חזרה</button></div></div>
+<div class="pn"><h3 tabindex="-1">מתי זה רלוונטי?</h3><div class="op" id="o3"></div><div class="sm"><button type="button" data-back>חזרה</button></div></div>
+<div class="pn"><h3 tabindex="-1">המסלול המומלץ לבדיקה</h3><div class="res"><span class="hy-eb">החטיבה המטפלת</span><h4 id="rT"></h4><ol id="rL"></ol><a class="hb hb-wa" id="rWa" href="${meet}" rel="noopener">${WAI} שליחת ההודעה בוואטסאפ</a></div><div class="sm"><span>פגישת אבחון: ${esc(site.fee.text)}</span><button type="button" data-reset>בדיקה חדשה</button></div></div>
+<noscript><p class="hy-ld">אפשר לפנות ישירות: <a href="${meet}">וואטסאפ ${esc(site.phone)}</a></p></noscript></div></div>
+<script type="application/json" id="simData">${simData}</script></section>
+
+<section class="hy-pr" id="divisions" aria-labelledby="div-h"><div class="wrap"><span class="hy-eb">גישה מהירה לפי צורך</span><h2 class="hy-h" id="div-h">מה אתם רוצים להשיג?</h2><p class="hy-ld">בחרו מטרה, ותראו מיד איזו מחלקה מטפלת בה. שלוש חטיבות מומחיות, תחת ניהולו הישיר של אמיתי לוי.</p>
+<div class="hy-chips" role="group" aria-label="סינון לפי מטרה">${chips.map(([t, k], i) => `<button type="button" data-k="${k}" aria-pressed="${!i}">${esc(t)}</button>`).join('')}</div>
+<div class="hy-cards">${divisions.map(d => { const k = KEY[d.slug]; return `<article class="hy-card" data-k="${k}"><a class="ci" href="${L(`/divisions/${d.slug}/`)}" tabindex="-1" aria-hidden="true"><img src="${PH[d.slug]}" alt="" loading="lazy"><span class="no num">${esc(d.num)}</span></a><div class="cb"><div class="tags">${(TAGS[k] || []).map(t => `<span>${esc(t)}</span>`).join('')}</div><h3><a href="${L(`/divisions/${d.slug}/`)}">${esc(d.title)}</a></h3><p>${esc(d.description)}</p><div class="lks"><a href="${L(`/divisions/${d.slug}/`)}">לעמוד החטיבה ${ARR}</a><a class="w" href="${wa(`שלום אמיתי, אשמח לפגישת אבחון בנושא ${d.shortTitle} במשרד בראש העין`)}" rel="noopener">${WAI} פגישת אבחון</a></div></div></article>`; }).join('')}</div></div></section>
+
+<section class="hy-wh" id="method" aria-labelledby="m-h"><div class="wrap"><div class="hy-ph"><div><span class="hy-eb">השיטה • הדרך</span><h2 class="hy-h" id="m-h">ארבעה שלבים.<br>מהפגישה במשרד ועד הביצוע.</h2></div><p class="hy-ld">${esc(home.sub[1])}</p></div>
+<ol class="hy-steps" id="steps">${home.method.map(([t, x], i) => `<li class="hs"><span class="sn num">${i + 1}</span><div><span class="sk">שלב ${i + 1}</span><h3>${esc(t)}</h3><p>${esc(x)}</p></div></li>`).join('')}</ol></div></section>
+
+<section class="hy-pr" id="firm" aria-labelledby="firm-h"><div class="wrap"><div class="hy-fg">
+<figure class="hy-pt rv"><img src="${L('/assets/amitai-levi.jpg')}" alt="אמיתי לוי, מייסד וראש הפירמה" width="1080" height="1080" loading="lazy"><figcaption><b>אמיתי לוי</b>מייסד וראש הפירמה</figcaption></figure>
+<div class="rv"><span class="hy-eb">נוכחות אישית ומקומית</span><h2 class="hy-h" id="firm-h">מולכם יושב אדם אחד שאחראי על התיק.</h2><p class="hy-q">${esc(home.sub[3])} ${esc(home.sub[4])}</p><details class="hy-letter"><summary>דבר ראש הפירמה</summary>${home.letter.map(p => `<p>${esc(p)}</p>`).join('')}</details></div></div>
+<div class="hy-of"><div class="rv"><span class="hy-eb">המשרד שלנו</span><h2 class="hy-h hy-h2">המשרדים ומרכז הפגישות שלנו – Brain Embassy, פארק אפק ראש העין</h2><p class="hy-ld">הפירמה יושבת במתחם Brain Embassy בפארק אפק, ראש העין, ומחזיקה בו מספר חדרים פרטיים לעבודת הצוות השוטפת. מעבר לחדרי הפירמה, אנחנו משתמשים במתחם לישיבות צוות, להכשרות וללימודים מקצועיים, ולפגישות האבחון עם לקוחות, בחדרי ישיבות שקטים ודיסקרטיים, עם חניה וגישה נוחה מכבישים 5 ו-6.</p>
+<div class="fts">${[['חדרי הפירמה', 'מספר חדרים פרטיים לעבודה שוטפת של צוות הפירמה.'], ['ישיבות צוות', 'חדרי ישיבות לעבודה משותפת על התיקים ולקבלת החלטות.'], ['הכשרות ולימודים', 'אולם הדרכות להכשרות מקצועיות, סדנאות וימי למידה.'], ['פגישות אבחון', `פגישה אישית במשרד: ${site.fee.text}, מקוזז במלואו מעמלת ההצלחה.`]].map(([t, x]) => `<div><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join('')}</div></div>
+<figure class="hy-aer rv"><img src="${L('/assets/park-afek-aerial.jpg')}" alt="פארק אפק, ראש העין, מבט מהאוויר" loading="lazy"><figcaption>פארק אפק, ראש העין • גישה מכבישים 5 ו-6</figcaption></figure></div></div></section>
+
+<section class="hy-dk" id="fee" aria-labelledby="fee-h"><div class="wrap hy-fb"><div class="rv"><span class="hy-eb">פגישת אבחון במשרד בראש העין</span><h2 class="hy-big num" id="fee-h">${site.fee.amount} <small>ש״ח + מע״מ</small></h2><p class="hy-ld">${esc(site.fee.note)}.</p></div>
+<div class="rv"><p class="hy-ld">${esc(site.fee.tiersText)}</p><ul class="hy-tr">${site.fee.tiers.map(([p, l], i) => `<li${i ? '' : ' class="on"'}><b class="num">${p} ש״ח</b><span>${esc(l)}</span></li>`).join('')}</ul><p style="margin-top:26px"><a class="hb hb-wa" href="${wa(`שלום אמיתי, אשמח לתאם פגישת אבחון במשרד בראש העין (${site.fee.text})`)}" rel="noopener">${WAI} תיאום פגישת אבחון</a></p></div></div></section>
+
+<section class="hy-wh" id="cases" aria-labelledby="c-h"><div class="wrap"><span class="hy-eb">תיקים נבחרים</span><h2 class="hy-h" id="c-h">תוצאות מהשטח</h2><p class="hy-ld">פרטי הלקוחות הושמטו ושונו לשמירה על דיסקרטיות. המספרים משקפים את תוצאות המהלך.</p>
+<div class="hy-cs">${home.cases.map((c, i) => `<article class="rv" style="--i:${i}"><span class="tg">${esc(c.tag)}</span><h3>${esc(c.title)}</h3><dl><div><dt>האתגר</dt><dd>${esc(c.challenge)}</dd></div><div><dt>המהלך</dt><dd>${esc(c.move)}</dd></div><div><dt>התוצאה</dt><dd>${esc(c.result)}</dd></div></dl><b class="num">${countUp(esc(c.metric))}</b><small>${esc(c.metricLabel)}</small></article>`).join('')}</div></div></section>
+
+<section class="light" id="insights" aria-labelledby="i-h"><div class="wrap"><span class="hy-eb">סקירות וניירות עמדה</span><h2 class="hy-h" id="i-h">ידע שמתעדכן מדי יום</h2><p class="hy-ld">ניתוחים מעמיקים בנושאי אשראי, נדל״ן ומכרזים, למנכ״לים, לבעלי עסקים ולבעלי נכסים.</p>${insCards(articles.slice(0, 6))}<p style="margin-top:44px"><a class="btn btn-ink" href="${L('/insights/')}">לכל הסקירות <span class="arrow"></span></a></p></div></section>
+
+<section class="hy-wh" id="faq" aria-labelledby="f-h"><div class="wrap hy-fq"><div><span class="hy-eb">שאלות נפוצות</span><h2 class="hy-h" id="f-h">לפני שנפגשים</h2><p class="hy-ld">לא מצאתם תשובה? שלחו הודעה, ונחזור אליכם.</p></div>${faqHTML(home.faq)}</div></section>
+
+<section class="hy-ct" id="contact" aria-labelledby="ct-h"><div class="wrap"><span class="hy-eb">הצעד הראשון</span><h2 class="hy-h" id="ct-h">פגישת אבחון אחת במשרד בראש העין.</h2><p class="hy-ld">${esc(site.tagline)}</p>
+<div class="hy-cta"><a class="hb hb-wa" href="${meet}" rel="noopener">${WAI} וואטסאפ: <span class="num">${esc(site.phone)}</span></a><a class="hb hb-gh" href="tel:${site.phone.replace(/[^+\d]/g, '')}">חיוג: <span class="num">${esc(site.phone)}</span></a></div>
+<dl><div><dt>כתובת</dt><dd>Brain Embassy, ${esc(site.address.street)} ${esc(site.address.city)}</dd></div><div><dt>שעות</dt><dd>${esc(site.hours)}</dd></div><div><dt>פגישת אבחון</dt><dd>${esc(site.fee.text)}</dd></div></dl></div></section>` }));
 
   // ---------- division pages ----------
   for (const d of divisions) {
