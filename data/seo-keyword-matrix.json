@@ -449,8 +449,8 @@
       "intent": "commercial",
       "geo": "ארצי",
       "slug": "loan-consolidation-secured-by-property",
-      "status": "queued",
-      "publishedAt": null
+      "status": "published",
+      "publishedAt": "2026-12-09"
     },
     {
       "id": 42,
