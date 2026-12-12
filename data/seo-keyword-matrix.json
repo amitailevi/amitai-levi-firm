@@ -460,8 +460,8 @@
       "intent": "commercial",
       "geo": "ארצי",
       "slug": "all-purpose-loan-against-apartment",
-      "status": "queued",
-      "publishedAt": null
+      "status": "published",
+      "publishedAt": "2026-12-12"
     },
     {
       "id": 43,
