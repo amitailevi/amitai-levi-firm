@@ -471,8 +471,8 @@
       "intent": "commercial",
       "geo": "ארצי",
       "slug": "reduce-monthly-loan-payments",
-      "status": "queued",
-      "publishedAt": null
+      "status": "published",
+      "publishedAt": "2026-12-15"
     },
     {
       "id": 44,
