@@ -504,8 +504,8 @@
       "intent": "commercial",
       "geo": "ארצי",
       "slug": "mortgage-rejected-by-bank",
-      "status": "queued",
-      "publishedAt": null
+      "status": "published",
+      "publishedAt": "2026-12-24"
     },
     {
       "id": 47,
