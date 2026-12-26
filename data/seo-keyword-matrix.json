@@ -75,8 +75,8 @@
       "intent": "informational",
       "geo": "ארצי",
       "slug": "business-credit-line-bank-approval",
-      "status": "queued",
-      "publishedAt": null
+      "status": "published",
+      "publishedAt": "2026-12-26"
     },
     {
       "id": 8,
