@@ -977,8 +977,8 @@
       "intent": "informational",
       "geo": "ארצי",
       "slug": "below-cost-tender-bid-risks",
-      "status": "queued",
-      "publishedAt": null
+      "status": "published",
+      "publishedAt": "2026-12-31"
     },
     {
       "id": 90,
