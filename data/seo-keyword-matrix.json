@@ -97,8 +97,8 @@
       "intent": "commercial",
       "geo": "ארצי",
       "slug": "non-bank-corporate-loan-terms",
-      "status": "queued",
-      "publishedAt": null
+      "status": "published",
+      "publishedAt": "2027-01-01"
     },
     {
       "id": 10,
